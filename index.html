@@ -1,0 +1,743 @@
+Aquí tienes el código **completamente mejorado y unificado**. Le he añadido un diseño *Ultra Premium* de corte oscuro, elegante y moderno usando variables CSS, efectos de cristal (`backdrop-filter`), animaciones fluidas y un sistema interactivo completo con JavaScript (incluyendo el gráfico de **Chart.js**, el efecto de partículas de fondo, contadores animados y animaciones de aparición al hacer scroll).
+
+Puedes copiar este bloque único directamente en tu archivo `.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Realidad Oculta | Drogadicción Mundial</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: rgba(20, 27, 45, 0.7);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.15);
+            --secondary: #f43f5e;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --font: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efecto de Ruido y Partículas */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Cursores Personalizados (Ocultos en móviles) */
+        #cursor, #cursorBlur {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+            transition: transform 0.1s ease, cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        #cursor {
+            width: 8px; height: 8px;
+            background-color: var(--primary);
+        }
+        #cursorBlur {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, rgba(99,102,241,0) 70%);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            #cursor, #cursorBlur { display: none; }
+        }
+
+        /* Navbar */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--surface-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800; letter-spacing: 2px; font-size: 1.3rem;
+        }
+        .logo span { color: var(--primary); }
+
+        #navbar ul { display: flex; list-style: none; gap: 2rem; }
+        #navbar a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 0.95rem; font-weight: 500; transition: 0.3s;
+        }
+        #navbar a:hover { color: var(--primary); }
+
+        /* Secciones Generales */
+        section {
+            padding: 8rem 10% 4rem 10%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center; margin-bottom: 4rem;
+        }
+        .section-title span {
+            color: var(--primary); font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 0.5rem;
+        }
+        .section-title h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .section-title p { color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; padding-top: 10rem;
+        }
+        .hero-content { max-width: 700px; }
+        .hero-badge {
+            background: var(--surface-color); border: 1px solid var(--surface-border);
+            padding: 0.5rem 1rem; border-radius: 50px; display: inline-block;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 1.5rem;
+        }
+        .hero h1 { font-size: 4rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero h1 span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--text-muted); font-size: 1.15rem; line-height: 1.7; margin-bottom: 2.5rem; }
+
+        /* Botones */
+        .hero-buttons { display: flex; gap: 1rem; }
+        .btn-primary, .btn-secondary {
+            padding: 0.9rem 2rem; border-radius: 8px; font-weight: 600; text-decoration: none; transition: 0.3s;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 15px var(--primary-glow); }
+        .btn-primary:hover { background: #4f46e5; transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: white; border: 1px solid var(--surface-border); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+
+        /* Floating Stats */
+        .floating-stats {
+            display: flex; gap: 2rem; margin-top: 5rem; flex-wrap: wrap;
+        }
+        .floating-card {
+            background: var(--surface-color); border: 1px solid var(--surface-border);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem; border-radius: 12px; flex: 1; min-width: 200px;
+        }
+        .floating-card h2 { font-size: 2rem; color: var(--primary); margin-bottom: 0.3rem; }
+        .floating-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Impact Counter */
+        .impact-counter {
+            background: rgba(20, 27, 45, 0.4); border-y: 1px solid var(--surface-border);
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; text-align: center; padding: 4rem 10%;
+        }
+        .counter-box h2 { font-size: 3rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+        .counter-box span { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Stats & Impact Grid */
+        .stats-grid, .impact-grid, .help-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .stat-card, .impact-card, .help-card {
+            background: var(--surface-color); border: 1px solid var(--surface-border);
+            padding: 2.5rem 2rem; border-radius: 16px; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .stat-card:hover, .impact-card:hover, .help-card:hover {
+            transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(20, 27, 45, 0.9);
+        }
+        .stat-icon, .help-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .impact-number { font-size: 1.2rem; font-weight: 800; color: var(--secondary); margin-bottom: 1rem; }
+        h3 { font-size: 1.3rem; margin-bottom: 0.8rem; font-weight: 700; }
+        .stat-card p, .impact-card p, .help-card p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+
+        /* Chart */
+        .chart-container {
+            background: var(--surface-color); border: 1px solid var(--surface-border);
+            padding: 2rem; border-radius: 16px; max-width: 800px; margin: 0 auto;
+        }
+
+        /* Quote Section */
+        .quote-section { text-align: center; padding: 6rem 10%; }
+        .quote h2 { font-size: 2.5rem; font-style: italic; font-weight: 300; margin-bottom: 1rem; }
+        .quote p { color: var(--primary); font-weight: 600; letter-spacing: 1px; }
+
+        /* Timeline */
+        .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+        .timeline::before {
+            content: ''; position: absolute; left: 20px; top: 0; width: 2px; height: 100%;
+            background: var(--surface-border);
+        }
+        .timeline-item { position: relative; padding-left: 60px; margin-bottom: 3rem; }
+        .timeline-dot {
+            position: absolute; left: 11px; top: 5px; width: 20px; height: 20px;
+            border-radius: 50%; background: var(--bg-color); border: 4px solid var(--primary);
+        }
+        .timeline-content {
+            background: var(--surface-color); border: 1px solid var(--surface-border);
+            padding: 1.5rem 2rem; border-radius: 12px;
+        }
+
+        /* Warning Section */
+        .warning-section {
+            background: linear-gradient(rgba(11,15,25,0.8), rgba(11,15,25,0.9)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover; background-position: center; text-align: center; padding: 10rem 10%;
+        }
+        .warning-content h2 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
+        .warning-content span { color: var(--secondary); font-weight: 700; letter-spacing: 2px; }
+
+        /* Facts Grid */
+        .facts-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+        }
+        .fact-card {
+            background: var(--surface-color); border: 1px solid var(--surface-border);
+            padding: 2rem; border-radius: 12px; display: flex; gap: 1.5rem; align-items: flex-start;
+        }
+        .fact-card h3 { color: var(--primary); font-size: 1.5rem; }
+
+        /* Interactive Banner */
+        .interactive-banner {
+            background: linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(244,63,94,0.05) 100%);
+            border: 1px solid var(--surface-border); border-radius: 24px; margin: 4rem 10%;
+            padding: 4rem; text-align: center; position: relative; overflow: hidden;
+        }
+        .interactive-banner h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .interactive-banner p { color: var(--text-muted); margin-bottom: 2rem; }
+
+        /* Final Section */
+        .final-section { text-align: center; padding: 10rem 10% 6rem 10%; }
+        .final-section h2 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; }
+        .final-stats { display: flex; justify-content: center; gap: 4rem; margin-top: 4rem; flex-wrap: wrap; }
+        .final-stats h3 { font-size: 2.5rem; color: var(--secondary); }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--surface-border); padding: 4rem 10%; text-align: center;
+            background: #070a10;
+        }
+        .footer-logo { font-weight: 800; margin-bottom: 1rem; font-size: 1.2rem; }
+        .footer-logo span { color: var(--primary); }
+        footer p { color: var(--text-muted); font-size: 0.9rem; }
+        .footer-line { height: 1px; background: var(--surface-border); margin: 2rem 0; }
+
+        /* Animaciones con Scroll (Clase Reveal) */
+        .reveal {
+            opacity: 0; transform: translateY(30px); transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1; transform: translateY(0);
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 768px) {
+            #navbar { padding: 1rem 5%; }
+            #navbar ul { display: none; } /* Ocultado por simplicidad, expandible con JS en producción */
+            section { padding: 6rem 5% 3rem 5%; }
+            .hero h1 { font-size: 2.8rem; }
+            .final-stats { gap: 2rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursorBlur"></div>
+    <canvas id="particles"></canvas>
+    <div class="noise"></div>
+
+    <header>
+        <nav id="navbar">
+            <div class="logo">REALIDAD<span>OCULTA</span></div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#datos">Datos</a></li>
+                <li><a href="#impacto">Impacto</a></li>
+                <li><a href="#prevencion">Prevención</a></li>
+                <li><a href="#ayuda">Ayuda</a></li>
+            </ul>
+        </nav>
+
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">INFORME GLOBAL 2026</div>
+                <h1>La Drogadicción <span>Cambia Vidas</span></h1>
+                <p>Cada año millones de personas enfrentan problemas relacionados con el consumo de drogas. Conocer la realidad es el primer paso para prevenir y ayudar.</p>
+                <div class="hero-buttons">
+                    <a href="#datos" class="btn-primary">Explorar Datos</a>
+                    <a href="#impacto" class="btn-secondary">Conocer Impacto</a>
+                </div>
+            </div>
+
+            <div class="floating-stats">
+                <div class="floating-card">
+                    <h2>316M</h2>
+                    <p>Personas consumieron drogas</p>
+                </div>
+                <div class="floating-card">
+                    <h2>244M</h2>
+                    <p>Consumidores de cannabis</p>
+                </div>
+                <div class="floating-card">
+                    <h2>25M</h2>
+                    <p>Consumidores de cocaína</p>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <section class="impact-counter">
+        <div class="counter-box reveal">
+            <h2 class="counter" data-target="316">0</h2>
+            <span>Millones de consumidores</span>
+        </div>
+        <div class="counter-box reveal">
+            <h2 class="counter" data-target="39">0</h2>
+            <span>Millones con trastornos</span>
+        </div>
+        <div class="counter-box reveal">
+            <h2 class="counter" data-target="60">0</h2>
+            <span>Millones afectados indirectamente</span>
+        </div>
+        <div class="counter-box reveal">
+            <h2 class="counter" data-target="100">0</h2>
+            <span>Países afectados</span>
+        </div>
+    </section>
+
+    <section id="datos" class="statistics-section">
+        <div class="section-title reveal">
+            <span>ESTADÍSTICAS GLOBALES</span>
+            <h2>La magnitud del problema</h2>
+            <p>Datos basados en informes internacionales sobre consumo y consecuencias del uso de drogas.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <div class="stat-icon">🌍</div>
+                <h3>Consumo Mundial</h3>
+                <p>Más de 316 millones de personas consumieron drogas en el último reporte global.</p>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-icon">🧠</div>
+                <h3>Salud Mental</h3>
+                <p>El consumo frecuente aumenta el riesgo de trastornos psicológicos y emocionales.</p>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-icon">🏥</div>
+                <h3>Salud Física</h3>
+                <p>Las drogas pueden afectar órganos vitales como corazón, hígado y cerebro.</p>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-icon">👨‍👩‍👧‍👦</div>
+                <h3>Impacto Social</h3>
+                <p>Las familias también sufren consecuencias emocionales y económicas.</p>
+            </div>
+        </div>
+
+        <div class="chart-container reveal">
+            <canvas id="drugChart"></canvas>
+        </div>
+    </section>
+
+    <section id="impacto" class="impact-section">
+        <div class="section-title reveal">
+            <span>CONSECUENCIAS</span>
+            <h2>Impacto en la sociedad</h2>
+        </div>
+
+        <div class="impact-grid">
+            <div class="impact-card reveal">
+                <div class="impact-number">01</div>
+                <h3>Problemas de Salud</h3>
+                <p>Aumento de enfermedades cardiovasculares, neurológicas y respiratorias.</p>
+            </div>
+            <div class="impact-card reveal">
+                <div class="impact-number">02</div>
+                <h3>Conflictos Familiares</h3>
+                <p>Genera separación, violencia y problemas emocionales.</p>
+            </div>
+            <div class="impact-card reveal">
+                <div class="impact-number">03</div>
+                <h3>Bajo Rendimiento</h3>
+                <p>Afecta el desempeño académico y laboral.</p>
+            </div>
+            <div class="impact-card reveal">
+                <div class="impact-number">04</div>
+                <h3>Riesgo Social</h3>
+                <p>Incrementa situaciones de vulnerabilidad y exclusión social.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote reveal">
+            <h2>"La información puede salvar vidas."</h2>
+            <p>La prevención comienza con el conocimiento.</p>
+        </div>
+    </section>
+
+    <section id="prevencion" class="prevention-section">
+        <div class="section-title reveal">
+            <span>PREVENCIÓN</span>
+            <h2>Cómo prevenir la drogadicción</h2>
+            <p>La prevención es una responsabilidad compartida entre familias, escuelas, comunidades e instituciones.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Educación</h3>
+                    <p>Informar sobre riesgos y consecuencias desde edades tempranas.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Comunicación Familiar</h3>
+                    <p>Crear confianza y diálogo constante dentro del hogar.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Actividades Saludables</h3>
+                    <p>Promover deporte, arte, cultura y convivencia positiva.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Apoyo Profesional</h3>
+                    <p>Buscar orientación psicológica y médica cuando sea necesario.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="warning-section">
+        <div class="warning-content reveal">
+            <span>REALIDAD</span>
+            <h2>Cada decisión cuenta</h2>
+            <p>El consumo de drogas puede afectar no solamente a quien consume, sino también a familiares, amigos y comunidades enteras.</p>
+        </div>
+    </section>
+
+    <section class="facts-section">
+        <div class="section-title reveal">
+            <span>DATOS IMPORTANTES</span>
+            <h2>Lo que debes saber</h2>
+        </div>
+
+        <div class="facts-grid">
+            <div class="fact-card reveal">
+                <h3>01</h3>
+                <p>Las adicciones pueden desarrollarse progresivamente y muchas veces comienzan durante la adolescencia.</p>
+            </div>
+            <div class="fact-card reveal">
+                <h3>02</h3>
+                <p>La prevención temprana reduce significativamente los riesgos futuros.</p>
+            </div>
+            <div class="fact-card reveal">
+                <h3>03</h3>
+                <p>El apoyo familiar es uno de los factores protectores más importantes.</p>
+            </div>
+            <div class="fact-card reveal">
+                <h3>04</h3>
+                <p>Pedir ayuda profesional es una señal de fortaleza, no de debilidad.</p>
+            </div>
+            <div class="fact-card reveal">
+                <h3>05</h3>
+                <p>La educación y la información correcta ayudan a tomar mejores decisiones.</p>
+            </div>
+            <div class="fact-card reveal">
+                <h3>06</h3>
+                <p>Las actividades recreativas y deportivas fortalecen el bienestar emocional.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-banner">
+        <div class="banner-content reveal">
+            <h2>La información es prevención</h2>
+            <p>Conocer los riesgos ayuda a construir un futuro más seguro.</p>
+            <a href="#ayuda" class="btn-primary">Buscar apoyo</a>
+        </div>
+    </section>
+
+    <section id="ayuda" class="help-section">
+        <div class="section-title reveal">
+            <span>AYUDA</span>
+            <h2>Nunca es tarde para pedir apoyo</h2>
+            <p>La recuperación es posible con acompañamiento, tratamiento y apoyo adecuado.</p>
+        </div>
+
+        <div class="help-grid">
+            <div class="help-card reveal">
+                <div class="help-icon">❤️</div>
+                <h3>Apoyo Familiar</h3>
+                <p>Escuchar y acompañar puede marcar una gran diferencia.</p>
+            </div>
+            <div class="help-card reveal">
+                <div class="help-icon">🧠</div>
+                <h3>Atención Psicológica</h3>
+                <p>Los profesionales pueden brindar estrategias efectivas.</p>
+            </div>
+            <div class="help-card reveal">
+                <div class="help-icon">🏥</div>
+                <h3>Tratamiento Médico</h3>
+                <p>En algunos casos es necesaria atención especializada.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-section">
+        <div class="final-content reveal">
+            <h2>El futuro se construye hoy</h2>
+            <p>La prevención, la educación y el apoyo pueden transformar vidas.</p>
+            <div class="final-stats">
+                <div>
+                    <h3>316M</h3>
+                    <span>Consumidores</span>
+                </div>
+                <div>
+                    <h3>244M</h3>
+                    <span>Cannabis</span>
+                </div>
+                <div>
+                    <h3>25M</h3>
+                    <span>Cocaína</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">REALIDAD<span>OCULTA</span></div>
+            <p>Proyecto educativo e informativo sobre la prevención de la drogadicción.</p>
+            <div class="footer-line"></div>
+            <p class="copyright">© 2026 - Diseño Ultra Premium</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Efecto de seguimiento de cursor interactivo
+        const cursor = document.getElementById('cursor');
+        const cursorBlur = document.getElementById('cursorBlur');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            // Suavizado ligero para el resplandor de fondo
+            cursorBlur.animate({
+                left: `${e.clientX}px`,
+                top: `${e.clientY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // 2. Animación Reveal al hacer Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const activeScrollReveal = () => {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                    // Lanzar contador de números si contiene la clase correspondiente
+                    if(element.querySelectorAll('.counter').length > 0) {
+                        startCounters(element);
+                    }
+                }
+            });
+        };
+
+        window.addEventListener('scroll', activeScrollReveal);
+        window.addEventListener('load', activeScrollReveal);
+
+        // 3. Animación de Contadores Numéricos Progresivos
+        let countersStarted = false;
+        function startCounters(parentElement) {
+            const counters = parentElement.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                if (counter.innerText === "0") {
+                    const target = +counter.getAttribute('data-target');
+                    const speed = 2000 / target; // Ajuste de velocidad proporcional
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = Math.ceil(target / 50);
+
+                        if (count < target) {
+                            counter.innerText = Math.min(count + inc, target);
+                            setTimeout(updateCount, speed);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                }
+            });
+        }
+
+        // 4. Inicialización del Gráfico Estadístico (Chart.js)
+        const ctx = document.getElementById('drugChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Consumidores Globales', 'Cannabis', 'Trastornos por Consumo', 'Cocaína'],
+                datasets: [{
+                    label: 'Millones de Personas',
+                    data: [316, 244, 39, 25],
+                    backgroundColor: [
+                        'rgba(99, 102, 241, 0.6)',  /* Indigo */
+                        'rgba(16, 185, 129, 0.6)',  /* Esmeralda */
+                        'rgba(245, 158, 11, 0.6)',  /* Ámbar */
+                        'rgba(244, 63, 94, 0.6)'    /* Rosa */
+                    ],
+                    borderColor: [
+                        '#6366f1',
+                        '#10b981',
+                        '#f59e0b',
+                        '#f43f5e'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#141b2d',
+                        titleFont: { family: 'Inter', size: 14, weight: 'bold' },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#9ca3af', font: { family: 'Inter' } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#9ca3af', font: { family: 'Inter', weight: 500 } }
+                    }
+                }
+            }
+        });
+
+        // 5. Partículas Sutiles de Fondo
+        const canvas = document.getElementById('particles');
+        const pCtx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.3 - 0.15;
+                this.speedY = Math.random() * 0.3 - 0.15;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                pCtx.fillStyle = `rgba(99, 102, 241, ${this.opacity})`;
+                pCtx.beginPath();
+                pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                pCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 50; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
+
+```
